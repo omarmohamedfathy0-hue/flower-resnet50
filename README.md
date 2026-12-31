@@ -4,6 +4,14 @@ This experiment builds a 50-layer residual network in PyTorch, then trains it to
 
 [Open the notebook](experiment.ipynb) · [Dependencies](requirements.txt)
 
+## Current evaluation · December 31, 2026
+
+The deployed **MobileNetV3 Small plus multinomial logistic regression baseline** scored **46/52 (88.46%)**, with macro F1 **0.8824**, on its reconstructed held-out test set. Its 95% Wilson accuracy interval is 77.03%–94.60% under independent observations; the small test set limits precision. **These are baseline results, not results for the ResNet-50 in this repository.** The original ResNet checkpoint and full training remain unavailable or incomplete.
+
+Archive fingerprints, split reconstruction and exact RGB overlap checks are documented below. Previously evaluated test data do not provide a new independent benchmark.
+
+[Evaluation details and limitations](reports/current-evaluation/EVALUATION.md) · [Aggregate metrics](reports/current-evaluation/evaluation.json)
+
 ## What changes between runs?
 
 | Recipe | Crop | Augmentation | Optimizer and schedule | Default epochs |
@@ -17,7 +25,7 @@ The recipes vary in several ways, including compute budget. Comparing their vali
 
 ## Data preparation
 
-The original notebooks referred to `flower_photos_train.zip` and `flower_photos_test.zip` in the `deep-learning` directory of the Huawei Cloud OBS bucket `ascend-professional-construction-dataset`. Their redistribution terms and archive contents have not been verified. This version makes no network requests. Use a trusted local copy that you have permission to use, or substitute your own five-class dataset.
+The original notebooks referred to `flower_photos_train.zip` and `flower_photos_test.zip` in the `deep-learning` directory of the Huawei Cloud OBS bucket `ascend-professional-construction-dataset`. Local source archive fingerprints and the deployed baseline split were audited in the current evaluation linked above. Redistribution terms remain unverified; the audited baseline is distinct from this ResNet-50 experiment. This version makes no network requests. Use a trusted local copy that you have permission to use, or substitute your own five-class dataset.
 
 ```text
 data/
@@ -44,8 +52,8 @@ Use **Restart Kernel and Run All Cells** after changing settings. The notebook s
 
 ## Provenance and limits
 
-Adapted from the Kaggle notebooks by `omarmohamedfathy` ([`resnet`](https://www.kaggle.com/code/omarmohamedfathy/resnet), [`resnet50`](https://www.kaggle.com/code/omarmohamedfathy/resnet50)). Access to an original notebook may require permission. Data and trained weights stay local.
+Adapted from the Kaggle notebooks by `omarmohamedfathy` ([`resnet`](https://www.kaggle.com/code/omarmohamedfathy/resnet), [`resnet50`](https://www.kaggle.com/code/omarmohamedfathy/resnet50)). Access to an original notebook may require permission. Dataset files and trained weights are not distributed in this repository.
 
 ## Offline test
 
-After installing the notebook dependencies, run `python smoke_test.py` from the repository root. Both training schedules run on generated images at their normal crop sizes without downloading images or weights. The test uses two training batches per recipe and checks split isolation, checkpoint reloading, label order, scheduler steps and mirrored evaluation. Full-dataset performance remains unverified.
+After installing the notebook dependencies, run `python smoke_test.py` from the repository root. Both training schedules run on generated images at their normal crop sizes without downloading images or weights. The test uses two training batches per recipe and checks split isolation, checkpoint reloading, label order, scheduler steps and mirrored evaluation. Full-dataset performance of the original ResNet-50 remains unverified; the separate deployed MobileNet baseline has the held-out evaluation linked above.

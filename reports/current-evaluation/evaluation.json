@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "project": "flower",
+  "evaluation_date": "2026-12-31",
+  "evaluation_scope": "Local evaluation of the saved AI Studio inference bundle",
+  "publication_scope": "Aggregate evidence only; no images, raw reviews, individual input identifiers or model weights",
+  "original_training_reproduced_in_this_batch": false,
+  "evidence_type": "DEPLOYED_BASELINE_HELDOUT_EVALUATION_PASSED",
+  "architecture": "Frozen ImageNet MobileNetV3 Small + L2-normalized features + multinomial logistic regression",
+  "evaluated_original_architecture": false,
+  "labels": [
+    "daisy",
+    "dandelion",
+    "roses",
+    "sunflowers",
+    "tulips"
+  ],
+  "metrics": {
+    "n": 52,
+    "correct": 46,
+    "accuracy": 0.8846153846153846,
+    "accuracy_95_wilson": [
+      0.7702833565509788,
+      0.946030307969127
+    ],
+    "balanced_accuracy": 0.8800000000000001,
+    "macro_f1": 0.8823597455176403,
+    "per_class": [
+      {
+        "label": "daisy",
+        "support": 10,
+        "precision": 0.8888888888888888,
+        "recall": 0.8,
+        "f1": 0.8421052631578948
+      },
+      {
+        "label": "dandelion",
+        "support": 12,
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1": 0.923076923076923
+      },
+      {
+        "label": "roses",
+        "support": 10,
+        "precision": 0.8888888888888888,
+        "recall": 0.8,
+        "f1": 0.8421052631578948
+      },
+      {
+        "label": "sunflowers",
+        "support": 10,
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9473684210526316
+      },
+      {
+        "label": "tulips",
+        "support": 10,
+        "precision": 0.8181818181818182,
+        "recall": 0.9,
+        "f1": 0.8571428571428572
+      }
+    ],
+    "confusion": [
+      [
+        8,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        12,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        8,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        9,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        9
+      ]
+    ]
+  },
+  "dataset_audit": {
+    "source_archive_sha256": {
+      "test_archive": "65216f1df7a497d01dca1c01017385005d7020556a671f628b5eb0ec34d47017",
+      "training_archive": "89873597df42c6a3d697d5a587d4734b372bc73c9fa9b1884b22c2db92a0a0f5"
+    },
+    "admission_counts": {
+      "dhash_duplicates": 3,
+      "exact_duplicates": 3,
+      "conflicting_labels": 1
+    },
+    "manifest_sha256": "002ce8f63bddabcaf38aa8cb5f1f38cc90a000c673f258c65ce06a4055e2fd2f",
+    "exact_rgb_split_overlaps": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "split_counts": {
+      "train": 3250,
+      "validation": 361,
+      "test": 52
+    }
+  },
+  "model_sha256": {
+    "frozen_backbone": "ceac66c59d428f2480ea186aa08e7815b603961f6f971a8dcbc94a4d872fa503",
+    "classifier_head": "db9927ba456841a592cace20025705ffb11149adf2a07bb85ddf951235013a48"
+  },
+  "same_confusion_as_historical_baseline": true,
+  "compared_historical_report_sha256": "0f924f056f51d313ae5f11972de717d238ef534dc1955cfc94c0b101ab299bce",
+  "original_workflow_status": "BLOCKED_MISSING_TRAINED_ORIGINAL_CHECKPOINT",
+  "limitations": [
+    "The original ResNet-50 / vehicle CNN was not trained or evaluated by this run.",
+    "Splits exclude exact RGB duplicates and identical 64-bit dHash values; this does not prove separation by subject or capture session.",
+    "The test data has already been evaluated historically; this rerun is reproduction, not a new unseen benchmark.",
+    "Wilson intervals assume independent observations; correlated images can reduce effective sample size."
+  ]
+}
